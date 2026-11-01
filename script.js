@@ -78,3 +78,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+  // ==========================================
+  // 4. SCROLL ENTER ANIMATION EFFECT
+  // ==========================================
+  const animatedElements = document.querySelectorAll('.skill-card, .project-card, .blog-card, .testimonial-card, #contact-form, .contact-sidebar-profile');
+
+  const animationObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('element-visible');
+        observer.unobserve(entry.target); // Stops observing once animated into view
+      }
+    });
+  }, {
+    threshold: 0.10, // Triggers when 10% of the element enters the viewport
+    rootMargin: "0px 0px -40px 0px" // Slight offset for natural scrolling visibility
+  });
+
+  animatedElements.forEach(element => {
+    element.classList.add('element-hidden');
+    animationObserver.observe(element);
+  });
